@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipo Seminuevo — Análisis de Inversión 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #0F4C81;
+  --azul-vivo: #1A73E8;
+  --verde: #1D9E75;
+  --naranja: #E8730A;
+  --rojo: #E24B4A;
+  --negro: #0A0C10;
+  --blanco: #F5F7FA;
+  --gris: #8A8F98;
+  --gris-claro: #1E2230;
+  --acento: #00D4FF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--negro);
+  color: var(--blanco);
+  overflow: hidden;
+}
+
+/* SLIDES */
+.deck { width: 100%; height: 100vh; position: relative; }
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.7s cubic-bezier(.4,0,.2,1), transform 0.7s cubic-bezier(.4,0,.2,1);
+  transform: translateY(30px);
+  padding: 0;
+  overflow: hidden;
+}
+.slide.active {
+  opacity: 1; pointer-events: all;
+  transform: translateY(0);
+}
+.slide.exit {
+  opacity: 0; transform: translateY(-30px);
+}
+
+/* NAV */
+.nav {
+  position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 20px; z-index: 100;
+  background: rgba(10,12,16,0.8); backdrop-filter: blur(12px);
+  padding: 12px 24px; border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.nav-dots { display: flex; gap: 8px; }
+.nav-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); cursor: pointer;
+  transition: all 0.3s; border: none;
+}
+.nav-dot.active { background: var(--acento); width: 24px; border-radius: 4px; }
+.nav-btn {
+  background: none; border: 1px solid rgba(255,255,255,0.15);
+  color: var(--blanco); width: 36px; height: 36px;
+  border-radius: 50%; cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.1); }
+.slide-counter {
+  font-size: 11px; color: var(--gris); font-variant-numeric: tabular-nums;
+  min-width: 36px; text-align: center;
+}
+
+/* SLIDE 1 — PORTADA */
+.s1-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,115,232,0.15) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 80% at 20% 80%, rgba(0,212,255,0.08) 0%, transparent 60%),
+              linear-gradient(135deg, #080A0E 0%, #0D1520 50%, #080A0E 100%);
+}
+.s1-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.s1-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column;
+  height: 100%; padding: 80px;
+  justify-content: center;
+}
+.s1-tag {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--acento); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+  opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+}
+.s1-tag::before { content: ''; width: 32px; height: 1px; background: var(--acento); }
+.s1-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 8vw, 110px);
+  line-height: 0.9; letter-spacing: 0.02em;
+  color: var(--blanco);
+  opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+}
+.s1-title span { color: var(--acento); }
+.s1-subtitle {
+  font-size: 18px; color: rgba(245,247,250,0.6); font-weight: 300;
+  margin-top: 24px; max-width: 480px; line-height: 1.6;
+  opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+}
+.s1-stats {
+  display: flex; gap: 48px; margin-top: 60px;
+  opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+}
+.s1-stat-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px; line-height: 1;
+  color: var(--blanco);
+}
+.s1-stat-val span { color: var(--acento); font-size: 32px; }
+.s1-stat-lbl { font-size: 11px; color: var(--gris); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+.s1-right {
+  position: absolute; right: 80px; top: 50%; transform: translateY(-50%);
+  z-index: 2;
+  opacity: 0; animation: fadeIn 1s 1s forwards;
+}
+.s1-ring {
+  width: 320px; height: 320px; border-radius: 50%;
+  border: 1px solid rgba(0,212,255,0.15);
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.s1-ring::before {
+  content: ''; position: absolute; inset: 20px; border-radius: 50%;
+  border: 1px solid rgba(0,212,255,0.08);
+}
+.s1-ring::after {
+  content: ''; position: absolute; inset: 60px; border-radius: 50%;
+  border: 1px solid rgba(0,212,255,0.05);
+}
+.s1-ring-inner {
+  width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,115,232,0.3) 0%, rgba(0,212,255,0.1) 50%, transparent 70%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.s1-ring-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 56px;
+  color: var(--acento); line-height: 1;
+}
+.s1-ring-lbl { font-size: 10px; color: var(--gris); text-transform: uppercase; letter-spacing: 0.15em; }
+
+/* SLIDE 2 — EL PROBLEMA */
+.s2-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #080A0E 0%, #0D1218 100%);
+}
+.slide-inner {
+  position: relative; z-index: 2;
+  padding: 60px 80px; height: 100%;
+  display: flex; flex-direction: column;
+}
+.slide-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 48px;
+}
+.slide-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 120px;
+  color: rgba(255,255,255,0.04); line-height: 1;
+  position: absolute; right: 80px; top: 20px;
+  letter-spacing: -0.05em;
+}
+.slide-tag {
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--acento); display: flex; align-items: center; gap: 8px;
+}
+.slide-tag::before { content: ''; width: 24px; height: 1px; background: var(--acento); }
+.slide-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1; letter-spacing: 0.02em;
+  margin-top: 8px;
+}
+.s2-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; flex: 1;
+}
+.s2-block {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 28px;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.s2-block::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+}
+.s2-block.red::before { background: var(--rojo); }
+.s2-block.green::before { background: var(--verde); }
+.s2-block.orange::before { background: var(--naranja); }
+.s2-block.blue::before { background: var(--azul-vivo); }
+.s2-block-icon { font-size: 28px; margin-bottom: 12px; }
+.s2-block-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gris); margin-bottom: 8px; }
+.s2-block-val {
+  font-family: 'Bebas Neue', sans-serif; font-size: 48px;
+  line-height: 1; margin-bottom: 8px;
+}
+.s2-block-val.red { color: var(--rojo); }
+.s2-block-val.green { color: var(--verde); }
+.s2-block-val.orange { color: var(--naranja); }
+.s2-block-val.blue { color: var(--azul-vivo); }
+.s2-block-desc { font-size: 13px; color: rgba(245,247,250,0.5); line-height: 1.5; }
+.s2-insight {
+  grid-column: span 2;
+  background: rgba(0,212,255,0.05);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 12px; padding: 20px 28px;
+  display: flex; align-items: center; gap: 16px;
+}
+.s2-insight-icon { font-size: 24px; flex-shrink: 0; }
+.s2-insight-text { font-size: 14px; line-height: 1.6; color: rgba(245,247,250,0.8); }
+.s2-insight-text strong { color: var(--acento); }
+
+/* SLIDE 3 — HIPÓTESIS */
+.s3-chart-wrap {
+  flex: 1; display: flex; gap: 24px; align-items: flex-end;
+}
+.s3-bars {
+  display: flex; gap: 12px; align-items: flex-end;
+  flex: 1; height: 200px;
+}
+.s3-bar-group { display: flex; gap: 4px; align-items: flex-end; flex-direction: column; }
+.s3-bar {
+  width: 36px; border-radius: 4px 4px 0 0;
+  position: relative; display: flex; align-items: flex-start; justify-content: center;
+  transition: height 0.8s cubic-bezier(.4,0,.2,1);
+}
+.s3-bar-val {
+  position: absolute; top: -20px; font-size: 11px;
+  font-weight: 600; white-space: nowrap;
+}
+.s3-bar-lbl { font-size: 10px; color: var(--gris); text-align: center; margin-top: 6px; white-space: nowrap; }
+.s3-insight-row {
+  display: flex; gap: 16px; margin-top: 24px;
+}
+.s3-ins {
+  flex: 1; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 16px 20px;
+}
+.s3-ins-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gris); margin-bottom: 6px; }
+.s3-ins-val { font-family: 'Bebas Neue', sans-serif; font-size: 32px; line-height: 1; }
+.s3-ins-desc { font-size: 11px; color: rgba(245,247,250,0.5); margin-top: 4px; }
+
+/* SLIDE 4 — PUNTO DE INFLEXIÓN */
+.s4-main { display: flex; gap: 32px; flex: 1; align-items: stretch; }
+.s4-left { flex: 1.2; display: flex; flex-direction: column; gap: 16px; }
+.s4-right { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.s4-kpi {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 20px 24px;
+  display: flex; align-items: center; gap: 20px;
+}
+.s4-kpi-val {
+  font-family: 'Bebas Neue', sans-serif; font-size: 48px;
+  line-height: 1; min-width: 100px;
+}
+.s4-kpi-info { flex: 1; }
+.s4-kpi-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gris); margin-bottom: 4px; }
+.s4-kpi-desc { font-size: 13px; color: rgba(245,247,250,0.6); line-height: 1.4; }
+.s4-arrow {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--gris);
+}
+.s4-arrow::before, .s4-arrow::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+.s4-conclusion {
+  background: linear-gradient(135deg, rgba(29,158,117,0.1) 0%, rgba(0,212,255,0.05) 100%);
+  border: 1px solid rgba(29,158,117,0.3);
+  border-radius: 12px; padding: 24px;
+}
+.s4-conclusion-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--verde); margin-bottom: 10px; }
+.s4-conclusion-text { font-size: 14px; line-height: 1.7; color: rgba(245,247,250,0.8); }
+.s4-conclusion-text strong { color: var(--blanco); }
+
+/* SLIDE 5 — 3 ESCENARIOS */
+.s5-scenarios {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; flex: 1;
+}
+.s5-scenario {
+  border-radius: 16px; padding: 28px;
+  display: flex; flex-direction: column; gap: 16px;
+  position: relative; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.s5-scenario.mantener {
+  background: linear-gradient(135deg, rgba(26,115,232,0.08) 0%, rgba(15,76,129,0.05) 100%);
+  border-color: rgba(26,115,232,0.25);
+}
+.s5-scenario.crecer50 {
+  background: linear-gradient(135deg, rgba(29,158,117,0.1) 0%, rgba(0,212,255,0.04) 100%);
+  border-color: rgba(29,158,117,0.3);
+}
+.s5-scenario.crecer60 {
+  background: linear-gradient(135deg, rgba(232,115,10,0.1) 0%, rgba(232,75,74,0.04) 100%);
+  border-color: rgba(232,115,10,0.3);
+}
+.s5-sce-tag {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em;
+  font-weight: 500;
+}
+.mantener .s5-sce-tag { color: var(--azul-vivo); }
+.crecer50 .s5-sce-tag { color: var(--verde); }
+.crecer60 .s5-sce-tag { color: var(--naranja); }
+.s5-sce-target {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px; line-height: 0.9;
+}
+.mantener .s5-sce-target { color: var(--azul-vivo); }
+.crecer50 .s5-sce-target { color: var(--verde); }
+.crecer60 .s5-sce-target { color: var(--naranja); }
+.s5-sce-subtitle { font-size: 13px; color: rgba(245,247,250,0.5); margin-top: -8px; }
+.s5-divider { height: 1px; background: rgba(255,255,255,0.06); }
+.s5-sce-row {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.s5-sce-row-label { font-size: 11px; color: var(--gris); }
+.s5-sce-row-val { font-size: 14px; font-weight: 600; }
+.s5-badge {
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  margin-top: auto;
+}
+.mantener .s5-badge { background: rgba(26,115,232,0.15); color: var(--azul-vivo); }
+.crecer50 .s5-badge { background: rgba(29,158,117,0.15); color: var(--verde); }
+.crecer60 .s5-badge { background: rgba(232,115,10,0.15); color: var(--naranja); }
+.s5-key {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 16px 24px; margin-top: 16px;
+  display: flex; align-items: center; gap: 16px;
+  font-size: 13px; color: rgba(245,247,250,0.7);
+}
+.s5-key strong { color: var(--acento); }
+
+/* SLIDE 6 — CIERRE */
+.s6-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 100% 60% at 50% 100%, rgba(29,158,117,0.12) 0%, transparent 60%),
+              linear-gradient(135deg, #080A0E 0%, #0D1520 100%);
+}
+.s6-content {
+  position: relative; z-index: 2;
+  height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 80px; text-align: center;
+}
+.s6-eyebrow {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--verde); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.s6-eyebrow::before, .s6-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--verde); }
+.s6-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.95; letter-spacing: 0.02em;
+  max-width: 800px;
+}
+.s6-title span { color: var(--acento); }
+.s6-sub { font-size: 16px; color: rgba(245,247,250,0.5); margin-top: 24px; max-width: 520px; line-height: 1.6; font-weight: 300; }
+.s6-pills { display: flex; gap: 12px; margin-top: 48px; flex-wrap: wrap; justify-content: center; }
+.s6-pill {
+  padding: 10px 20px; border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 13px; font-weight: 500;
+  background: rgba(255,255,255,0.04);
+}
+.s6-pill.highlight {
+  background: rgba(29,158,117,0.15);
+  border-color: rgba(29,158,117,0.4);
+  color: var(--verde);
+}
+.s6-cta {
+  margin-top: 56px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+  letter-spacing: 0.15em; color: var(--gris);
+}
+.s6-cta span { color: var(--acento); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+.s1-ring { animation: pulse-ring 4s ease-in-out infinite; }
+
+.slide.active .animate-item {
+  opacity: 0;
+  animation: fadeUp 0.6s forwards;
+}
+.slide.active .animate-item:nth-child(1) { animation-delay: 0.1s; }
+.slide.active .animate-item:nth-child(2) { animation-delay: 0.2s; }
+.slide.active .animate-item:nth-child(3) { animation-delay: 0.3s; }
+.slide.active .animate-item:nth-child(4) { animation-delay: 0.4s; }
+.slide.active .animate-item:nth-child(5) { animation-delay: 0.5s; }
+.slide.active .animate-item:nth-child(6) { animation-delay: 0.6s; }
+
+/* PROGRESS BAR */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--azul-vivo), var(--acento));
+  transition: width 0.5s ease;
+  z-index: 200;
+}
+
+/* KEY SHORTCUT HINT */
+.hint {
+  position: fixed; top: 24px; right: 24px;
+  font-size: 10px; color: rgba(255,255,255,0.2);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+<div class="hint">← → para navegar</div>
+
+<div class="deck" id="deck">
+
+<!-- SLIDE 1: PORTADA -->
+<div class="slide active" id="slide-0">
+  <div class="s1-bg"></div>
+  <div class="s1-grid"></div>
+  <div class="s1-content">
+    <div class="s1-tag">Análisis Estratégico · Equipo Seminuevo · 2026</div>
+    <div class="s1-title">¿MÁS<br>INVERSIÓN<br><span>= MÁS</span><br>VENTAS?</div>
+    <div class="s1-subtitle">Un análisis basado en 16 meses de data real que cuestiona la lógica de escalar el presupuesto sin escalar el equipo.</div>
+    <div class="s1-stats">
+      <div>
+        <div class="s1-stat-val">16 <span>meses</span></div>
+        <div class="s1-stat-lbl">de data real analizada</div>
+      </div>
+      <div>
+        <div class="s1-stat-val">$15K<span>/mes</span></div>
+        <div class="s1-stat-lbl">inversión promedio 2026</div>
+      </div>
+      <div>
+        <div class="s1-stat-val">47<span>vtas</span></div>
+        <div class="s1-stat-lbl">promedio mensual 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="s1-right">
+    <div class="s1-ring">
+      <div class="s1-ring-inner">
+        <div class="s1-ring-num">-35%</div>
+        <div class="s1-ring-lbl">CPA vs 2025</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2: EL DIAGNÓSTICO -->
+<div class="slide" id="slide-1">
+  <div class="s2-bg"></div>
+  <div class="slide-inner">
+    <div class="slide-num">02</div>
+    <div class="slide-tag animate-item">El diagnóstico</div>
+    <div class="slide-title animate-item">LO QUE LOS NÚMEROS<br>REALMENTE DICEN</div>
+    <div style="height: 24px;"></div>
+    <div class="s2-grid">
+      <div class="s2-block red animate-item">
+        <div class="s2-block-icon">⚠️</div>
+        <div class="s2-block-title">Enero 2026 — el mes trampa</div>
+        <div class="s2-block-val red">7,413</div>
+        <div class="s2-block-desc">leads generados — el volumen más alto del año. Sin embargo solo <strong>12 ventas</strong> del mes. Conversión inmediata: <strong>0.16%</strong>. El equipo fue saturado.</div>
+      </div>
+      <div class="s2-block green animate-item">
+        <div class="s2-block-icon">✓</div>
+        <div class="s2-block-title">Febrero 2026 — el mes referente</div>
+        <div class="s2-block-val green">5,738</div>
+        <div class="s2-block-desc">leads generados — <strong>1,675 menos</strong> que enero. Resultado: <strong>16 ventas</strong> del mes. Conversión: <strong>0.28%</strong>. Cada EDV trabajó mejor con menos carga.</div>
+      </div>
+      <div class="s2-block orange animate-item">
+        <div class="s2-block-icon">📈</div>
+        <div class="s2-block-title">CPL no depende de la inversión</div>
+        <div class="s2-block-val orange">$1.95→$4.72</div>
+        <div class="s2-block-desc">Rango real 2025–2026. El CPL varió por <strong>estacionalidad y audiencia disponible</strong>, no por cuánto se invirtió. Más presupuesto no compra más leads baratos.</div>
+      </div>
+      <div class="s2-block blue animate-item">
+        <div class="s2-block-icon">👥</div>
+        <div class="s2-block-title">La verdadera palanca</div>
+        <div class="s2-block-val blue">30 EDVs</div>
+        <div class="s2-block-desc">El equipo actual puede trabajar eficientemente hasta <strong>5.7 leads/EDV/día</strong>. Por encima de eso, la conversión cae de forma sistemática y medible.</div>
+      </div>
+      <div class="s2-insight animate-item">
+        <div class="s2-insight-icon">💡</div>
+        <div class="s2-insight-text">
+          <strong>La hipótesis confirmada con 16 meses de data:</strong> el volumen de leads no determina las ventas — la capacidad del equipo de atenderlos sí. Enero con más inversión produjo <strong>4 ventas menos</strong> que febrero con menos inversión.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: EL PUNTO DE INFLEXIÓN -->
+<div class="slide" id="slide-2">
+  <div class="s2-bg"></div>
+  <div class="slide-inner">
+    <div class="slide-num">03</div>
+    <div class="slide-tag animate-item">La evidencia</div>
+    <div class="slide-title animate-item">EL PUNTO DONDE<br>MÁS LEADS = MENOS VENTAS</div>
+    <div style="height: 24px;"></div>
+    <div class="s4-main animate-item">
+      <div class="s4-left">
+        <div class="s4-kpi">
+          <div class="s4-kpi-val" style="color:var(--rojo)">10.4</div>
+          <div class="s4-kpi-info">
+            <div class="s4-kpi-title">Enero 2026 — Leads/EDV/día</div>
+            <div class="s4-kpi-desc">7,413 leads ÷ 23 EDVs ÷ 31 días. Cada asesor recibía 10 leads diarios que no podía trabajar bien. Resultado: 12 ventas del mes · CPA $1,208.</div>
+          </div>
+        </div>
+        <div class="s4-arrow">umbral óptimo — 5.7 leads/EDV/día</div>
+        <div class="s4-kpi">
+          <div class="s4-kpi-val" style="color:var(--verde)">7.3</div>
+          <div class="s4-kpi-info">
+            <div class="s4-kpi-title">Febrero 2026 — Leads/EDV/día</div>
+            <div class="s4-kpi-desc">5,738 leads ÷ 28 EDVs ÷ 28 días. Carga manejable. Tiempo para seguimiento efectivo. Resultado: 16 ventas del mes · CPA $878.</div>
+          </div>
+        </div>
+        <div class="s4-arrow">referencia óptima — marzo 2026</div>
+        <div class="s4-kpi">
+          <div class="s4-kpi-val" style="color:var(--acento)">5.7</div>
+          <div class="s4-kpi-info">
+            <div class="s4-kpi-title">Marzo 2026 — El umbral óptimo</div>
+            <div class="s4-kpi-desc">5,312 leads ÷ 30 EDVs ÷ 31 días. Con esta carga la conversión se estabiliza en 0.26%. Es el benchmark de eficiencia del equipo.</div>
+          </div>
+        </div>
+      </div>
+      <div class="s4-right">
+        <div class="s4-conclusion">
+          <div class="s4-conclusion-title">La ecuación que lo explica todo</div>
+          <div class="s4-conclusion-text">
+            Por encima de <strong>5.7 leads/EDV/día</strong> el equipo entra en saturación operativa. Los leads entran al CRM pero no se trabajan con la calidad necesaria para cerrar.<br><br>
+            Invertir más sin aumentar EDVs es como abrir más llaves de agua con las mismas tuberías — el caudal no llega con la misma presión.
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:20px 24px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gris);margin-bottom:12px;">Impacto de la saturación</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;">
+              <span style="color:rgba(245,247,250,0.6)">Conversión zona óptima</span>
+              <span style="color:var(--verde);font-weight:600;">0.26–0.28%</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;">
+              <span style="color:rgba(245,247,250,0.6)">Conversión zona saturada</span>
+              <span style="color:var(--rojo);font-weight:600;">0.09–0.12%</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;">
+              <span style="color:rgba(245,247,250,0.6)">Pérdida de conversión</span>
+              <span style="color:var(--naranja);font-weight:600;">hasta −65%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: ANATOMÍA DE LAS VENTAS -->
+<div class="slide" id="slide-3">
+  <div class="s2-bg"></div>
+  <div class="slide-inner">
+    <div class="slide-num">04</div>
+    <div class="slide-tag animate-item">Estructura de ventas</div>
+    <div class="slide-title animate-item">DE DÓNDE VIENEN<br>REALMENTE LAS VENTAS</div>
+    <div style="height: 20px;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;" class="animate-item">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:24px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gris);margin-bottom:16px;">Composición promedio 2026</div>
+          <div style="display:flex;align-items:flex-end;gap:8px;height:120px;margin-bottom:12px;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;">
+              <div style="font-size:12px;font-weight:600;color:var(--azul-vivo)">~12</div>
+              <div style="width:100%;background:var(--azul-vivo);border-radius:4px 4px 0 0;" class="bar-pauta"></div>
+              <div style="font-size:10px;color:var(--gris);text-align:center;">Pauta<br>lead mes</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;">
+              <div style="font-size:12px;font-weight:600;color:var(--verde)">~35</div>
+              <div style="width:100%;background:var(--verde);border-radius:4px 4px 0 0;" class="bar-otras"></div>
+              <div style="font-size:10px;color:var(--gris);text-align:center;">Otras<br>fuentes</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;">
+              <div style="font-size:14px;font-weight:700;color:var(--blanco)">~47</div>
+              <div style="width:100%;background:linear-gradient(180deg,var(--azul-vivo),var(--verde));border-radius:4px 4px 0 0;height:100%;"></div>
+              <div style="font-size:10px;color:var(--gris);text-align:center;">Total<br>mes</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:rgba(245,247,250,0.5);line-height:1.5;">
+            Solo el <strong style="color:var(--azul-vivo)">26%</strong> de las ventas totales viene de leads del mes de pauta. El <strong style="color:var(--verde)">74%</strong> restante es arrastre de meses anteriores, referidos y venta directa.
+          </div>
+        </div>
+        <div style="background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.15);border-radius:12px;padding:20px 24px;">
+          <div style="font-size:12px;color:rgba(245,247,250,0.7);line-height:1.6;">
+            🎯 <strong style="color:var(--acento)">La implicación estratégica:</strong> si el equipo tiene más EDVs, trabajan mejor el pipeline existente — las ventas totales suben sin necesidad de más inversión en pauta.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gris);margin-bottom:4px;">Evolución ventas totales 2026</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:16px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--azul-vivo);min-width:60px;">41</div>
+            <div><div style="font-size:11px;color:var(--gris)">Enero 2026</div><div style="font-size:12px;color:rgba(245,247,250,0.6);">Con 23 EDVs · Inv $14,491</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(29,158,117,0.3);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:16px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--verde);min-width:60px;">51</div>
+            <div><div style="font-size:11px;color:var(--gris)">Febrero 2026 ⭐ mejor mes</div><div style="font-size:12px;color:rgba(245,247,250,0.6);">Con 28 EDVs · Inv $14,050</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:16px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--blanco);min-width:60px;">44</div>
+            <div><div style="font-size:11px;color:var(--gris)">Marzo 2026</div><div style="font-size:12px;color:rgba(245,247,250,0.6);">Con 30 EDVs · Inv $15,288</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:16px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--blanco);min-width:60px;">52</div>
+            <div><div style="font-size:11px;color:var(--gris)">Abril 2026</div><div style="font-size:12px;color:rgba(245,247,250,0.6);">Con 29 EDVs · Inv $15,900</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: LOS 3 ESCENARIOS -->
+<div class="slide" id="slide-4">
+  <div class="s2-bg"></div>
+  <div class="slide-inner">
+    <div class="slide-num">05</div>
+    <div class="slide-tag animate-item">Escenarios estratégicos</div>
+    <div class="slide-title animate-item">3 CAMINOS.<br>LA MISMA INVERSIÓN.</div>
+    <div style="height: 20px;"></div>
+    <div class="s5-scenarios animate-item">
+      <div class="s5-scenario mantener">
+        <div class="s5-sce-tag">Escenario 1 · Mantener</div>
+        <div class="s5-sce-target">43<br><span style="font-size:32px;">ventas</span></div>
+        <div class="s5-sce-subtitle">Promedio actual 2026</div>
+        <div class="s5-divider"></div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">Inversión</span>
+          <span class="s5-sce-row-val">$14,500–$15,500</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">EDVs requeridos</span>
+          <span class="s5-sce-row-val" style="color:var(--azul-vivo)">30 (actuales)</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">Leads/EDV/día</span>
+          <span class="s5-sce-row-val">4.2–4.4</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">CPA pauta</span>
+          <span class="s5-sce-row-val">~$1,400–$1,550</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">EDVs adicionales</span>
+          <span class="s5-sce-row-val" style="color:var(--verde)">0 — no se necesitan</span>
+        </div>
+        <div class="s5-badge">Sin cambios en equipo</div>
+      </div>
+      <div class="s5-scenario crecer50">
+        <div class="s5-sce-tag">Escenario 2 · Crecer</div>
+        <div class="s5-sce-target">50<br><span style="font-size:32px;">ventas</span></div>
+        <div class="s5-sce-subtitle">+6% sobre promedio actual</div>
+        <div class="s5-divider"></div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">Inversión</span>
+          <span class="s5-sce-row-val">$16,500–$17,000</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">EDVs requeridos</span>
+          <span class="s5-sce-row-val" style="color:var(--verde)">33–34</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">Leads/EDV/día</span>
+          <span class="s5-sce-row-val">4.7–5.0</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">CPA pauta</span>
+          <span class="s5-sce-row-val">~$1,250–$1,300</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">EDVs adicionales</span>
+          <span class="s5-sce-row-val" style="color:var(--naranja)">+3 a +4 EDVs</span>
+        </div>
+        <div class="s5-badge">Inversión en equipo, no en pauta</div>
+      </div>
+      <div class="s5-scenario crecer60">
+        <div class="s5-sce-tag">Escenario 3 · Escalar</div>
+        <div class="s5-sce-target">60<br><span style="font-size:32px;">ventas</span></div>
+        <div class="s5-sce-subtitle">+28% — objetivo ambicioso</div>
+        <div class="s5-divider"></div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">Inversión</span>
+          <span class="s5-sce-row-val">$22,500–$23,500</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">EDVs requeridos</span>
+          <span class="s5-sce-row-val" style="color:var(--naranja)">40–42</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">Leads/EDV/día</span>
+          <span class="s5-sce-row-val">4.2–4.7</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">CPA pauta</span>
+          <span class="s5-sce-row-val">~$1,450–$1,600</span>
+        </div>
+        <div class="s5-sce-row">
+          <span class="s5-sce-row-label">EDVs adicionales</span>
+          <span class="s5-sce-row-val" style="color:var(--rojo)">+10 a +12 EDVs</span>
+        </div>
+        <div class="s5-badge">Requiere reestructura de equipo</div>
+      </div>
+    </div>
+    <div class="s5-key animate-item">
+      💡 Los 3 escenarios tienen la <strong>misma inversión en pauta</strong>. La diferencia está en el <strong>tamaño del equipo</strong>. Más presupuesto sin más EDVs no cambia el resultado — la data de 16 meses lo demuestra.
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: CIERRE -->
+<div class="slide" id="slide-5">
+  <div class="s6-bg"></div>
+  <div class="s6-content">
+    <div class="s6-eyebrow animate-item">Conclusión ejecutiva</div>
+    <div class="s6-title animate-item">LA PALANCA<br>NO ES EL<br><span>PRESUPUESTO</span></div>
+    <div class="s6-sub animate-item">16 meses de data real demuestran que el crecimiento en ventas se logra optimizando la carga por asesor, no aumentando la inversión en pauta.</div>
+    <div class="s6-pills animate-item">
+      <div class="s6-pill">$15K inversión óptima</div>
+      <div class="s6-pill highlight">5.7 leads/EDV/día = zona eficiente</div>
+      <div class="s6-pill">CPA objetivo &lt; $1,200</div>
+      <div class="s6-pill highlight">EDVs = palanca real de crecimiento</div>
+      <div class="s6-pill">16 meses de evidencia</div>
+    </div>
+    <div class="s6-cta animate-item">Próximo paso → <span>CALCULADORA DE ESCENARIOS EN VIVO</span></div>
+  </div>
+</div>
+
+</div><!-- end deck -->
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button class="nav-btn" id="btn-prev" onclick="navigate(-1)">←</button>
+  <div class="nav-dots" id="nav-dots"></div>
+  <button class="nav-btn" id="btn-next" onclick="navigate(1)">→</button>
+  <div class="slide-counter" id="counter">1 / 6</div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+let current = 0;
+
+// Build dots
+const dotsContainer = document.getElementById('nav-dots');
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goTo(i);
+  dotsContainer.appendChild(dot);
+});
+
+function goTo(idx) {
+  if (idx < 0 || idx >= totalSlides) return;
+  slides[current].classList.remove('active');
+  slides[current].classList.add('exit');
+  setTimeout(() => slides[current < idx ? current : idx + (current - idx)].classList.remove('exit'), 700);
+  current = idx;
+  slides[current].classList.remove('exit');
+  slides[current].classList.add('active');
+  updateUI();
+}
+
+function navigate(dir) { goTo(current + dir); }
+
+function updateUI() {
+  document.querySelectorAll('.nav-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === current);
+  });
+  document.getElementById('counter').textContent = (current + 1) + ' / ' + totalSlides;
+  document.getElementById('progress').style.width = ((current + 1) / totalSlides * 100) + '%';
+  document.getElementById('btn-prev').style.opacity = current === 0 ? '0.3' : '1';
+  document.getElementById('btn-next').style.opacity = current === totalSlides - 1 ? '0.3' : '1';
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); navigate(1); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); navigate(-1); }
+});
+
+// Animate bars in slide 4
+function animateBars() {
+  const barPauta = document.querySelector('.bar-pauta');
+  const barOtras = document.querySelector('.bar-otras');
+  if (barPauta) barPauta.style.height = '32px';
+  if (barOtras) barOtras.style.height = '90px';
+}
+
+// Observer for slide 4
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) animateBars(); });
+});
+const s4 = document.getElementById('slide-3');
+if (s4) observer.observe(s4);
+
+updateUI();
+</script>
+</body>
+</html>
